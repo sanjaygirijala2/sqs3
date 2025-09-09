@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: sqs-listener-app
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+      credentials:
+        instance-profile: true  # Use IAM role
+
+# AWS Configuration
+aws:
+  region: us-east-1
+
+# EventBridge Configuration
+eventbridge:
+  bus-name: app-111811-omnichannel-sqs-event-bus
+  source: net.jpmchase.omnichannel
+
+# SQS Configuration
+sqs:
+  queue-name: 111811-omnichannel-router-queue-us-east-1.fifo
+  queue-name-async: another-queue-name  # Optional second queue
+  
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.example.sqslistener: DEBUG
+    io.awspring.cloud: DEBUG
+    software.amazon.awssdk: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Server Configuration
+server:
+  port: 8080
+
+# Actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
